@@ -35,6 +35,12 @@
 - ``16.2.1`` Allows blocking font ranges while preserving other parts outside this range
  
 #  Update log
+ 17.1.1.12-09-alpha(1717180005)
+ - 1.Full support for Unicode 18 color emojis.
+ - 2.Optimized GMS blocking performance, added a restore toggle, and added an option to reapply after reboot.
+ - 3.Fixed an issue where blocking GMS could cause apps to crash (may still occur in rare cases).
+ - 4.WebUI: Remember the GMS blocking toggle state.
+ 
  17.0.1.08-31-alpha2(1717180003)
  - 1.Added support for HyperOS 4
  - 2.Synced/Added some fonts and adjusted the colors of some Private Use Area symbols
