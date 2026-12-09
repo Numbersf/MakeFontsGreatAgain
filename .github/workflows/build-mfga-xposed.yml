@@ -3,6 +3,8 @@ name: Build MFGA-Xposed APK
 on:
   workflow_dispatch:
   push:
+    branches:
+      - main
     paths:
       - 'mfga-xposed/**'
       - '.github/workflows/build-mfga-xposed.yml'
