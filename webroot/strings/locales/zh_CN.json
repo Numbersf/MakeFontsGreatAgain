@@ -13,8 +13,8 @@
   "HELP_RECOLOR": "修改字符颜色",
   "HELP_RECOLOR_DESC": "给指定 Unicode 字符的字形挂一个固定颜色。同时作用于 100.ttf~900.ttf 全部 9 个整百字重。再次输入完全相同的命令(同一个码位+同一个颜色)即可还原为默认颜色；如果码位相同但颜色不同，会直接替换成新颜色，不需要先还原。",
   "HELP_BLOCK_GMS": "屏蔽 GMS 字体",
-  "HELP_BLOCK_GMS_DESC1": "暂停 GMS 自带的字体服务并删除本地缓存字体文件使部分 GAPP 指向系统字体。执行时会强行停止(杀后台) Gmail 和 Chrome 一次。执行后出现应用闪退请重启手机。理论上所有 Android8+ 设备都能正常工作。隔一段时间字体就会再次缓存出来，需再次执行",
-  "HELP_BLOCK_GMS_DESC2": "点击开关后会立即执行而不再询问，WebUI版本更多用于 action.sh 音量键控制/触屏识别失效时。正常执行结束会显示退出码 0，结束后开关会再次关闭",
+  "HELP_BLOCK_GMS_DESC1": "暂停 GMS 自带的字体服务, 并清除 GMS 下发到 /data/fonts 的字体 (Google Sans 等) 及其本地缓存, 使部分 GAPP 指向系统字体。执行后若个别应用仍显示旧字体或者闪退, 请重启手机。隔一段时间字体可能会再次缓存出来, 可关闭再开启开关重新执行",
+  "HELP_BLOCK_GMS_DESC2": "开关即为当前真实状态: 开启 = 已屏蔽, 关闭 = 已恢复为系统默认(下发可能需要另外的时间)。点击后立即执行不再询问, 开启状态会在重启后自动重新应用; 卸载模块时会自动恢复 GMS 字体服务",
   "FONT_BLOCK_TITLE": "屏蔽字体文件或区间",
   "FONT_BLOCK_DESC": "重启手机生效",
   "FONT_INPUT_PLACEHOLDER": "例:BraillePatterns.ttf,(U+2800-U+28FF)",
@@ -59,10 +59,11 @@
   "LOG_RANGE_RESTORE_HINT": "[!] 有区间的字体恢复只需输入字体文件名",
   "LOG_NOT_FOUND_RESTORE": "[!] 未找到可恢复的字体: ",
   "LOG_WARN_MAIN_FONT": "[!] 检测到你选择了疑似主字体的文件 ({name})，如果确实是主字体，请立即恢复！",
-  "LOG_GMS_DONE": "[✓] GMSF 清理屏蔽完成, 退出码: ",
+  "LOG_GMS_DONE": "[✓] GMSF 操作完成, 退出码: ",
   "LOG_GMS_ERR": "[✗] GMSF 执行异常: ",
   "LOG_NO_GMS_SWITCH": "[✗] 未找到 gms-switch 元素",
   "LOG_DISABLED_TEXT": "已屏蔽: ",
   "LOG_NOT_FOUND_TEXT": "未找到: ",
-  "LOG_BACKUP_MISSING": "备份文件不存在"
+  "LOG_BACKUP_MISSING": "备份文件不存在",
+  "LOG_GMS_FAIL": "[✗] GMSF 操作失败, 退出码: "
 }

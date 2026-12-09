@@ -13,8 +13,8 @@
   "HELP_RECOLOR": "Recolor Character",
   "HELP_RECOLOR_DESC": "Assign a fixed color to the glyph of a specified Unicode character. The change is applied to all nine font weights: 100.ttf through 900.ttf. Running the exact same command again (same Unicode code point + same color) will restore the glyph to its default color. If the Unicode code point is the same but a different color is specified, the existing color will be replaced directly with the new one without requiring restoration first.",
   "HELP_BLOCK_GMS": "Block GMS Fonts",
-  "HELP_BLOCK_GMS_DESC1": "Suspends the GMS font service and deletes locally cached font files so that some GAPPs fall back to system fonts. Gmail and Chrome will be force-stopped once during execution. If apps crash after running, reboot your device. Theoretically works on all Android 8+ devices. Fonts may be re-cached after a while and will need to be blocked again.",
-  "HELP_BLOCK_GMS_DESC2": "Toggling the switch executes immediately without further confirmation. The WebUI version is primarily for when the volume key or touch input in action.sh fails. Exit code 0 is shown on successful completion; the switch then turns off automatically.",
+  "HELP_BLOCK_GMS_DESC1": "Suspends the GMS font service and removes the fonts GMS pushed into /data/fonts (Google Sans etc.) plus its local cache, so that some GAPPs fall back to system fonts. If an app still shows the old font or crashes afterwards, restart your device. Fonts may be re-cached after a while; turn the switch off and on again to re-run it.",
+  "HELP_BLOCK_GMS_DESC2": "The switch shows the real current state: on = blocked, off = restored to system default (GMS may need some extra time to push fonts again). Toggling runs immediately without confirmation. When on, blocking is re-applied after every reboot; uninstalling the module restores the GMS font service automatically.",
   "FONT_BLOCK_TITLE": "Block font file or range",
   "FONT_BLOCK_DESC": "Takes effect after reboot",
   "FONT_INPUT_PLACEHOLDER": "e.g. BraillePatterns.ttf,(U+2800-U+28FF)",
@@ -59,10 +59,11 @@
   "LOG_RANGE_RESTORE_HINT": "[!] To restore a range-blocked font, enter the filename only",
   "LOG_NOT_FOUND_RESTORE": "[!] No restorable font found: ",
   "LOG_WARN_MAIN_FONT": "[!] The selected file ({name}) appears to be a main font. If it is, restore it immediately!",
-  "LOG_GMS_DONE": "[✓] GMSF cleanup complete, exit code: ",
+  "LOG_GMS_DONE": "[✓] GMSF operation complete, exit code: ",
   "LOG_GMS_ERR": "[✗] GMSF execution error: ",
   "LOG_NO_GMS_SWITCH": "[✗] gms-switch element not found",
   "LOG_DISABLED_TEXT": "Blocked: ",
   "LOG_NOT_FOUND_TEXT": "Not found: ",
-  "LOG_BACKUP_MISSING": "Backup file does not exist"
+  "LOG_BACKUP_MISSING": "Backup file does not exist",
+  "LOG_GMS_FAIL": "[✗] GMSF operation failed, exit code: "
 }
