@@ -191,6 +191,13 @@ U+XXXX;#RRGGBB
 - 部分系统或应用仍调用系统字体，需要在系统设置中启用 Roboto 才能覆盖(如ColorOS 便签)
 - 建议以 **MFGA-SELFUSE** 版本作为基准
 
+## 鸣谢
+
+- [killgmsfont](https://github.com/MrCarb0n/killgmsfont)：GMSFD 的灵感。
+- [Unicodia](https://github.com/Mercury13/unicodia/tree/main/Fonts)：强大的 unicode encyclopedia。
+- [Plangothic_Project](https://github.com/Fitzgerald-Porthmouth-Koenigsegg/Plangothic_Project)：为中日韩统一表意文字扩展区补充字形。
+- [Warcraft-Font-Merger](https://github.com/nowar-fonts/Warcraft-Font-Merger)：NotoSansPro工具链。
+
 <a id="changelog"></a>
 
 ## 📝 更新日志

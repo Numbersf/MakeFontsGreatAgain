@@ -191,6 +191,13 @@ The module lets you replace the **main font** yourself. The main font handles En
 - Some systems or apps still use the system font; you need to enable Roboto in the system settings for it to take effect (e.g. ColorOS Notes)
 - It is recommended to use the **MFGA-SELFUSE** edition as the baseline
 
+## Credits
+
+- [killgmsfont](https://github.com/MrCarb0n/killgmsfont): The inspiration for GMSFD.
+- [Unicodia](https://github.com/Mercury13/unicodia/tree/main/Fonts): A powerful Unicode encyclopedia.
+- [Plangothic_Project](https://github.com/Fitzgerald-Porthmouth-Koenigsegg/Plangothic_Project): Supplies glyphs for the CJK Unified Ideographs extension blocks.
+- [Warcraft-Font-Merger](https://github.com/nowar-fonts/Warcraft-Font-Merger): The NotoSansPro toolchain.
+
 <a id="changelog"></a>
 
 ## 📝 Changelog
