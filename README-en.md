@@ -17,6 +17,7 @@
 >
 > Regular users only need to read [Quick Start](#quickstart).
 > To learn more about the core logic, see [Core Mechanisms](#core).
+> To learn more about custom rules, see [Customization](#customize).
 
 <a id="features"></a>
 
@@ -125,6 +126,10 @@ Specify the Unicode ranges of a `ttf / otf` to block; the parts outside those ra
 ### 4. Symbol Colorization <a id="color"></a>
 
 The WebUI lets you change the color of any symbol directly. Colorizing the main font requires system support for COLRv0, i.e. Android 10 or above.
+```text
+U+XXXX;#RRGGBB
+```
+Assign a fixed color to the glyph of a specified Unicode character. The change is applied to all nine font weights: 100.ttf through 900.ttf. Running the exact same command again (same Unicode code point + same color) will restore the glyph to its default color. If the Unicode code point is the same but a different color is specified, the existing color will be replaced directly with the new one without requiring restoration first.
 > This is also why the best-fit version is Android 10 rather than the lower Android 9.
 
 ### 5. Automatic Font Config Detection <a id="xml"></a>
@@ -133,14 +138,15 @@ Per-device `font*.xml` files are no longer bundled. Only `fonts.xml` in the modu
 
 | Feature | How to Control |
 |---|---|
-| Whitelist / blacklist | `whitelist` and `blacklist` in `fonts_list.yaml` in the module root |
+| Whitelist / blacklist | `whitelist` and `blacklist` in `fonts_list.yaml` in the module root. The whitelist lets through XML files that the original rules for `font*.xml` would not match; the blacklist disables any XML file, even one that matches the rules |
 | Revert | Place a `font*.xml` in the root directory and list it under `reverse` in `fonts_list.yaml`; it becomes the new copy source for the system config of the same name |
 | Disable a line | Add `#` before any `- font*.xml` entry |
 
 ### 6. Xposed Fallback <a id="xposed"></a>
 
 Since 17.0.1, an Xposed edition of MFGA is available, covering apps that go through the conventional font declaration path. <br>
-In theory, any app whose res/font directory contains a font-family declaration file (such as inter.xml) can be handled by this module. Since there are so many such apps, if you run into an app that isn't covered, you need to add it to the Xposed scope yourself and test the result.
+In theory, any app whose res/font directory contains a font-family declaration file (such as inter.xml) can be handled by this module. <br>
+Since there are so many such apps, if you run into an app that isn't covered, you need to add it to the Xposed scope yourself and test the result.
 
 ### 7. Multilingual Support / Help Translate
 
@@ -164,6 +170,26 @@ The module automatically reads the system language (`persist.sys.locale`), and t
 | `16.2.1` | Allows blocking font ranges while keeping the parts outside the range |
 | `17.0.0` | WebUI colorization of main-font symbols |
 | `17.1.1` | GMSF blocking fully reworked |
+
+<a id="customize"></a>
+
+## 🛠️ Customization
+
+The module lets you replace the **main font** yourself. The main font handles English letters, digits, and basic symbols.
+
+### Steps
+
+- Prepare your own font files in `.ttf` format
+- Name the files following the module's naming rule, using round hundreds from 100 to 900 for the weight [for example 400 / 500 / 700]
+- Put them into the module directory, overwriting or replacing the original main font
+- To adjust the font mapping, edit `fonts.xml` and `fonts_list.yaml` in the module root. See [Automatic Font Config Detection](#xml) for details.
+- Reboot to apply
+
+### Notes
+
+- The main font also contains some combining symbols and Private Use Area symbols, which may override the display of other additional fonts
+- Some systems or apps still use the system font; you need to enable Roboto in the system settings for it to take effect (e.g. ColorOS Notes)
+- It is recommended to use the **MFGA-SELFUSE** edition as the baseline
 
 <a id="changelog"></a>
 
