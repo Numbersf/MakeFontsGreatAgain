@@ -20,6 +20,7 @@ GMS_COMPS="$COMP_UPDATE $COMP_PROVIDER"
 
 STATE_DIR="/data/adb/MFGA"
 FLAG="$STATE_DIR/gms_block"
+NO_DUMP="$STATE_DIR/pm_dump_unreliable"
 
 
 pm_ready() {
@@ -32,13 +33,29 @@ list_users() {
   done
 }
 
+gms_in_user() {
+  pm path --user "$1" "$GMS_PKG" >/dev/null 2>&1
+}
+
+provider_listed_disabled() {
+  pm dump "$GMS_PKG" 2>/dev/null | sed -n '/^ *disabledComponents:/,/:/p' | grep -q "^ *$COMP_PROVIDER *$"
+}
+
+gms_font_files_present() {
+  [ -n "$(find /data/fonts/files -type f 2>/dev/null | head -n 1)" ]
+}
+
 gms_is_blocked() {
   if pm_ready; then
-    blk=$(pm dump "$GMS_PKG" 2>/dev/null | sed -n '/^ *disabledComponents:/,/:/p')
-    if [ -n "$blk" ]; then
-      echo "$blk" | grep -q "^ *$COMP_PROVIDER *$"
-      return $?
+    if provider_listed_disabled; then
+      gms_font_files_present && return 1
+      return 0
     fi
+    if [ -f "$NO_DUMP" ] && [ -f "$FLAG" ]; then
+      gms_font_files_present && return 1
+      return 0
+    fi
+    return 1
   fi
   [ -f "$FLAG" ]
 }
@@ -90,6 +107,7 @@ DISABLE_GMSF() {
 
   fail=0
   for U in $USERS; do
+    gms_in_user "$U" || continue
     for C in $GMS_COMPS; do
       if ! pm disable --user "$U" "$GMS_PKG/$C" >/dev/null 2>&1; then
         echo "$(msg COMP_FAIL) user $U: $C"
@@ -108,6 +126,7 @@ ENABLE_GMSF() {
 
   fail=0
   for U in $USERS; do
+    gms_in_user "$U" || continue
     for C in $GMS_COMPS; do
       if ! pm default-state --user "$U" "$GMS_PKG/$C" >/dev/null 2>&1; then
         if ! pm enable --user "$U" "$GMS_PKG/$C" >/dev/null 2>&1; then
@@ -146,6 +165,11 @@ DO_BLOCK() {
   DEL_GMSF
   if [ "$rc" -eq 0 ]; then
     mkdir -p "$STATE_DIR" && : > "$FLAG"
+    if provider_listed_disabled; then
+      rm -f "$NO_DUMP"
+    else
+      : > "$NO_DUMP"
+    fi
   fi
   return $rc
 }
@@ -155,7 +179,7 @@ DO_RESTORE() {
   CHECK_PM
   ENABLE_GMSF
   rc=$?
-  [ "$rc" -eq 0 ] && rm -f "$FLAG"
+  [ "$rc" -eq 0 ] && rm -f "$FLAG" "$NO_DUMP"
   return $rc
 }
 
