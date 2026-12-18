@@ -32,7 +32,7 @@
         --bg-input: var(--surfaceBright, #1b1b1b);
 
         /* Text colors */
-        --text-constant: var(--onSurface, #eee);;
+        --text-constant: var(--onSurface, #eee);
         --text-primary: var(--onSurface, #eee);
         --text-muted: #C2C2C2;
 
@@ -96,7 +96,7 @@ body {
     padding: 8px 20px;
     white-space: nowrap;
     text-align: left;
-    border-bottom: 1px solid var(--border-color);;
+    border-bottom: 1px solid var(--border-color);
     position: relative;
     overflow: hidden;
     transition: opacity 0.2s ease;
@@ -351,6 +351,7 @@ input:checked+.slider:before {
     position: relative;
     overflow: hidden;
 }
+
 .ripple-element:after {
     content: "";
     position: absolute;
@@ -502,24 +503,29 @@ input:focus, textarea:focus {
     flex: 1;
 }
 
-/* repaired */
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-    padding-top: 14px;
-    padding-bottom: 14px;
-}
 /* ── 帮助按钮 ── */
 .header h3 {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
+    line-height: 1;
+}
+
+.header h3 > span {
+    display: inline-block;
+    line-height: 1;
+}
+
+#version-text:empty {
+    display: none;
 }
 
 .help-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    align-self: center;
     width: 26px;
     height: 26px;
     border-radius: 50%;
@@ -529,9 +535,15 @@ input:focus, textarea:focus {
     cursor: pointer;
     padding: 0;
     flex-shrink: 0;
+    line-height: 0;
     -webkit-tap-highlight-color: transparent;
     transition: color 0.15s, background 0.15s;
 }
+
+.help-btn svg {
+    display: block;
+}
+
 .help-btn:active {
     color: var(--btn-primary);
     background: rgba(0,0,0,0.06);
@@ -548,6 +560,7 @@ input:focus, textarea:focus {
     align-items: flex-end;
     padding-bottom: var(--bottom-inset, 0px);
 }
+
 .help-overlay.open {
     display: flex;
 }
@@ -566,6 +579,7 @@ input:focus, textarea:focus {
     padding-bottom: max(14px, var(--bottom-inset, 0px));
     box-sizing: border-box;
 }
+
 @keyframes slideUp {
     from { transform: translateY(30px); opacity: 0; }
     to   { transform: translateY(0);    opacity: 1; }
@@ -588,6 +602,7 @@ input:focus, textarea:focus {
 .help-section {
     margin-bottom: 20px;
 }
+
 .help-section:last-child {
     margin-bottom: 0;
 }
@@ -622,9 +637,11 @@ input:focus, textarea:focus {
     position: relative;
     -webkit-tap-highlight-color: transparent;
 }
+
 .help-code:active {
     opacity: 0.6;
 }
+
 /* 无 data-copy 的装饰行 */
 .help-code.help-code-dim {
     cursor: default;
@@ -651,6 +668,7 @@ input:focus, textarea:focus {
     transition: opacity 0.15s;
     flex-shrink: 0;
 }
+
 .help-close:active {
     opacity: 0.8;
 }
