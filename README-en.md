@@ -232,12 +232,20 @@ The module lets you replace the **main font** yourself. The main font handles En
 
 > For the full history, see the [full changelog](./docs/CHANGELOGALL-EN.md). Only recent highlights are kept here.
 
+### 17.1.2.12-18-alpha2(1717180006)
+
+| 类别 | 内容 |
+|---|---|
+| Fonts | Synced fonts |
+| WebUI | Added primary font weight customization requires Android 12+ |
+| GMSFD | Optimized post-reboot blocking status detection logic |
+
 ### 17.1.1.12-09-alpha (1717180005)
 
 | Category | Content |
 |---|---|
 | Glyphs | Full support for Unicode 18 color emoji |
-| Block GMS | Faster execution; new restore switch; re-execution on reboot |
+| GMSFD | Faster execution; new restore switch; re-execution on reboot |
 | Fixes | Fixed app crashes that could occur when blocking GMS (a small chance remains) |
 | WebUI | The GMS blocking state switch is now remembered |
 
@@ -253,11 +261,3 @@ The module lets you replace the **main font** yourself. The main font handles En
 ```text
 🛙🪋🪌🪍🫌🫝🫫🫹🫺
 ```
-
-### 17.0.0.06-27-alpha (1717180001)
-
-| Category | Content |
-|---|---|
-| Fonts | Synced Roboto to 3.0.16 (SU) |
-| WebUI | Added main-font colorization; requires COLRv0, Android 10+ |
-| Fixes | Adjusted combining symbols in the main font; fixed missing glyphs and display issues on newer versions |
