@@ -675,35 +675,195 @@ input:focus, textarea:focus {
     opacity: 0.8;
 }
 
+/* 系统字重工作台弹窗 */
+.workbench-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: max(18px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
+    background: rgba(0, 0, 0, .48);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
 
-/* ── 系统字重工作台弹窗 ── */
-.workbench-overlay { position:fixed; inset:0; z-index:10000; display:flex; align-items:center; justify-content:center; box-sizing:border-box; padding: max(18px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom)); background:rgba(0,0,0,.48); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); }
-.workbench-overlay[hidden] { display:none; }
-body.workbench-modal-open { overflow:hidden; }
-.font-workbench-entry { cursor: pointer !important; }
-.font-workbench-entry:active { opacity: .72; }
-.workbench-entry-icon { font-size: 26px; line-height: 1; color: var(--text-muted); margin-left: 12px; margin-right: 14px; }
-.font-workbench { width:min(100%, 620px); max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 36px); box-sizing:border-box; margin:0; padding:20px; border-radius:18px; background:var(--bg-secondary); box-shadow:0 12px 40px rgba(0,0,0,.24); overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
-.font-workbench[hidden] { display: none; }
-.workbench-heading, .workbench-value-row { display:flex; align-items:center; justify-content:space-between; }
-.workbench-title { font-size:19px; font-weight:700; }
-.workbench-subtitle, .workbench-hint, .workbench-status { color:var(--text-muted); font-size:12px; }
-.workbench-close { flex-shrink:0; border:0; background:transparent; color:var(--text-muted); font-size:28px; line-height:1; padding:4px 6px; cursor:pointer; }
-.workbench-value-row { margin-top:18px; font-size:14px; }
-#weight-value { font-size:25px; font-variant-numeric:tabular-nums; }
-.weight-slider { width:100%; margin:15px 0 3px; accent-color:var(--btn-primary); }
-.weight-scale { display:flex; justify-content:space-between; color:var(--text-muted); font-size:11px; }
-.workbench-preview { margin-top:16px; padding:15px; border-radius:12px; background:var(--bg-input); text-align:center; overflow:hidden; }
-.preview-main { font-size:21px; font-weight:400; }
-.preview-secondary { margin-top:5px; font-size:14px; }
-.preview-sample { margin-top:9px; font-size:17px; }
-.weight-steps { display:grid; grid-template-columns:1fr; gap:0; margin-top:12px; }
-.weight-steps > div { display:flex; align-items:baseline; gap:14px; padding:5px 2px; border-bottom:1px solid var(--border-color); font-size:13px; font-variant-numeric:tabular-nums; }
-.weight-steps > div:last-child { border-bottom:0; }
-.weight-steps span { font-size:15px; }
-.workbench-actions { display:flex; margin-top:12px; }
-.workbench-reset { width:100%; border:0; }
-.workbench-hint { line-height:1.6; margin:10px 0 4px; }
-.workbench-status { min-height:16px; }
+.workbench-overlay[hidden] {
+    display: none;
+}
 
-@media (max-height: 620px) { .font-workbench { padding:15px; } .workbench-preview { margin-top:10px; padding:10px; } .weight-steps { margin-top:8px; } }
+body.workbench-modal-open {
+    overflow: hidden;
+}
+
+.font-workbench-entry {
+    cursor: pointer !important;
+}
+
+.font-workbench-entry:active {
+    opacity: .72;
+}
+
+.workbench-entry-icon {
+    font-size: 26px;
+    line-height: 1;
+    color: var(--text-muted);
+    margin-left: 12px;
+    margin-right: 14px;
+}
+
+.font-workbench {
+    width: min(100%, 620px);
+    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 36px);
+    box-sizing: border-box;
+    margin: 0;
+    padding: 20px;
+    border-radius: 18px;
+    background: var(--bg-secondary);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, .24);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.font-workbench[hidden] {
+    display: none;
+}
+
+.workbench-heading,
+.workbench-value-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.workbench-title {
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.workbench-subtitle,
+.workbench-hint,
+.workbench-status {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.workbench-close {
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 28px;
+    line-height: 1;
+    padding: 4px 6px;
+    cursor: pointer;
+}
+
+.workbench-value-row {
+    margin-top: 18px;
+    font-size: 14px;
+}
+
+#weight-value {
+    font-size: 25px;
+    font-variant-numeric: tabular-nums;
+}
+
+.weight-slider {
+    width: 100%;
+    margin: 15px 0 3px;
+    accent-color: var(--btn-primary);
+}
+
+.weight-scale {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-muted);
+    font-size: 11px;
+}
+
+.workbench-preview {
+    margin-top: 16px;
+    padding: 15px;
+    border-radius: 12px;
+    background: var(--bg-input);
+    text-align: center;
+    overflow: hidden;
+}
+
+.preview-main {
+    font-size: 21px;
+    font-weight: 400;
+}
+
+.preview-secondary {
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+.preview-sample {
+    margin-top: 9px;
+    font-size: 17px;
+}
+
+.weight-steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-top: 12px;
+}
+
+.weight-steps > div {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 5px 2px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.weight-steps > div:last-child {
+    border-bottom: 0;
+}
+
+.weight-steps span {
+    font-size: 15px;
+}
+
+.workbench-actions {
+    display: flex;
+    margin-top: 12px;
+}
+
+.workbench-reset {
+    width: 100%;
+    border: 0;
+}
+
+.workbench-hint {
+    line-height: 1.6;
+    margin: 10px 0 4px;
+}
+
+.workbench-status {
+    min-height: 16px;
+}
+
+@media (max-height: 620px) {
+    .font-workbench {
+        padding: 15px;
+    }
+
+    .workbench-preview {
+        margin-top: 10px;
+        padding: 10px;
+    }
+
+    .weight-steps {
+        margin-top: 8px;
+    }
+}
