@@ -50,14 +50,19 @@
 <sub>自动搜索 *font*.xml，支持黑白名单与撤销</sub>
 </td>
 <td align="left" valign="top">
+<a href="#workbench"><b>☰ 字体工作台</b></a><br>
+<sub>100–900 无极调节，全局实时调整系统字体粗细</sub>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top">
 <a href="#xposed"><b>🪝 Xposed 兜底</b></a><br>
 <sub>覆盖部分声明字体文件在res/font的应用</sub>
 </td>
+<td></td>
 </tr>
 </table>
 
-> **只做一件事，但要做完整：**
-> 全 Unicode 字形覆盖 + 任意区间屏蔽 + 符号上色 + GMS 内置字体屏蔽 + 特定声明字体屏蔽。
 
 <a id="quickstart"></a>
 
@@ -142,13 +147,36 @@ U+XXXX;#RRGGBB
 | 撤销 | 根目录放置 `font*.xml`，并写在 `fonts_list.yaml` 的 `reverse` 下方，作为同名系统配置的新复制源 |
 | 关闭某行 | 在任意 `- font*.xml` 前加 `#` |
 
-### 6. Xposed 兜底 <a id="xposed"></a>
+### 6. 字体工作台 <a id="workbench"></a>
+
+实时调整 Android 系统字体粗细，无需修改或替换字体文件。
+
+通过 Android "Secure Settings" 接口调整全局字体粗细，提供 100–900 无极调节，并支持实时预览。
+
+通过执行以下系统命令调整字体粗细：
+```text
+settings put secure font_weight_adjustment <value>
+```
+
+工作台将 UI 字重值映射为 Android 系统字体粗细调整量，其中 "400" 对应中性调整值 "0"。
+
+Android Framework 根据调整量重新计算字体权重，而不是直接修改字体文件或替换字体字形。
+
+适用范围与限制：
+
+- 仅支持 Android 12 及以上版本。
+- 需要具备执行 Secure Settings 修改命令的权限。
+- 实际效果取决于系统 Framework、字体配置及应用自身的字体实现。
+- 无法保证所有应用均能响应字重变化，部分应用可能需要重新启动才能更新。
+- 不会修改原始 TTF/OTF 字体文件，也不会改变字体本身支持的字重范围。
+
+### 7. Xposed 兜底 <a id="xposed"></a>
 
 17.0.1 起新增 Xposed 版 MFGA，用于覆盖一些是常规字体声明路径的应用。<br>
 理论上，任何能在其 res/font 目录中找到 font-family 声明文件(如 inter.xml)的 App，均可被本模块适配。<br>
 由于此类 App 数量众多，如遇未适配的应用，需自行将其加入 Xposed 作用域并测试效果。
 
-### 7. 多语言/参与翻译
+### 0. 多语言/参与翻译
 
 自动读取系统语言(`persist.sys.locale`)，`action.sh`、`customize.sh`、`service.sh` 等输出对应语言，目前含中文、英文、日文、俄文。
 

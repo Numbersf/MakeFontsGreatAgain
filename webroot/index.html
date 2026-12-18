@@ -88,6 +88,11 @@
                         <div class="help-answer" data-i18n="HELP_BLOCK_GMS_DESC1">暂停 GMS 自带的字体服务, 并清除 GMS 下发到 /data/fonts 的字体 (Google Sans 等) 及其本地缓存, 使所有 GAPP 指向系统字体。执行后重启应用即可生效。隔一段时间字体可能会再次缓存出来, 届时 WebUI 中开关会自动关闭需重新打开</div>
                         <div class="help-answer" data-i18n="HELP_BLOCK_GMS_DESC2">开关即为当前真实状态，如果记录异常手动开关一次即可。点击不再询问, 卸载模块或者关闭时会自动恢复 GMS 字体服务</div>
                     </div>
+
+                    <div class="help-section">
+                        <div class="help-sub-title" data-i18n="HELP_FONT_WEIGHT">调节字体粗细</div>
+                        <div class="help-answer" data-i18n="HELP_FONT_WEIGHT_DESC">点击进入字体工作台后，即可进入实时调整当前系统字体粗细界面，此功能通过 Android 系统的 Secure Settings 接口调整全局字体粗细，此功能无法保证所有应用生效，且仅 Android12+ 有效</div>
+                    </div>
                 </div>
 
                 <button class="help-close ripple-element" id="help-close" data-i18n="HELP_CLOSE">关闭</button>
@@ -156,10 +161,47 @@
                 </label>
             </div>
 
-            <div class="toggle-list" id="path-row" style="cursor: default;">
-                <div class="toggle-text" data-i18n="PATH_ROW_TEXT">
-                    喵喵喵？
+            <div class="toggle-list font-workbench-entry" id="path-row" role="button" tabindex="0" aria-expanded="false">
+                <div class="toggle-text" data-i18n="PATH_ROW_TEXT">点击进入字体工作台</div>
+                <span class="workbench-entry-icon" aria-hidden="true">›</span>
+            </div>
+            <div id="workbench-overlay" class="workbench-overlay" hidden>
+            <section id="font-workbench" class="font-workbench" role="dialog" aria-modal="true" aria-labelledby="workbench-title">
+                <div class="workbench-heading">
+                    <div>
+                        <div class="workbench-title" id="workbench-title" data-i18n="WB_TITLE">字体工作台</div>
+                        <div class="workbench-subtitle" data-i18n="WB_SUBTITLE">实时调整当前系统字体粗细</div>
+                    </div>
+                    <button type="button" id="workbench-close" class="workbench-close" aria-label="关闭" data-i18n-aria-label="WB_CLOSE">×</button>
                 </div>
+                <div class="workbench-value-row">
+                    <span data-i18n="WB_CURRENT_WEIGHT">当前字重</span>
+                    <strong id="weight-value">400</strong>
+                </div>
+                <input id="weight-slider" class="weight-slider" type="range" min="100" max="900" step="1" value="400" aria-label="系统字体字重" data-i18n-aria-label="WB_SLIDER_LABEL">
+                <div class="weight-scale"><span>100</span><span>500</span><span>900</span></div>
+                <div class="workbench-preview" id="weight-preview">
+                    <div class="preview-main">Font Workbench</div>
+                    <div class="preview-secondary" data-i18n="WB_PREVIEW_SUBTITLE">系统字体粗细实时预览</div>
+                    <div class="preview-sample">Aa Bb 0123456789 中文字体测试</div>
+                </div>
+                <div class="weight-steps" id="weight-steps" aria-label="100 到 900 字重预览" data-i18n-aria-label="WB_STEPS_LABEL">
+                    <div style="font-weight:100">100 <span data-i18n="WB_SAMPLE">字体预览 Aa 中文</span></div>
+                    <div style="font-weight:200">200 <span data-i18n="WB_SAMPLE">字体预览 Aa 中文</span></div>
+                    <div style="font-weight:300">300 <span data-i18n="WB_SAMPLE">字体预览 Aa 中文</span></div>
+                    <div style="font-weight:400">400 <span data-i18n="WB_SAMPLE">字体预览 Aa 中文</span></div>
+                    <div style="font-weight:500">500 <span data-i18n="WB_SAMPLE">字体预览 Aa 中文</span></div>
+                    <div style="font-weight:600">600 <span data-i18n="WB_SAMPLE">字体预览 Aa 中文</span></div>
+                    <div style="font-weight:700">700 <span data-i18n="WB_SAMPLE">字体预览 Aa 中文</span></div>
+                    <div style="font-weight:800">800 <span data-i18n="WB_SAMPLE">字体预览 Aa 中文</span></div>
+                    <div style="font-weight:900">900 <span data-i18n="WB_SAMPLE">字体预览 Aa 中文</span></div>
+                </div>
+                <div class="workbench-actions">
+                    <button type="button" id="weight-reset" class="mini-btn workbench-reset"><span data-i18n="WB_RESET">恢复默认（中性 400）</span></button>
+                </div>
+                <p class="workbench-hint"><span data-i18n="WB_HINT">部分应用可能需要重新启动才能刷新字体。</span></p>
+                <div id="weight-status" class="workbench-status" role="status"><span data-i18n="WB_READING">正在读取系统字重…</span></div>
+            </section>
             </div>
         </div>
 

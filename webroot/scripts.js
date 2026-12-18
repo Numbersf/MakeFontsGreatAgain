@@ -77,6 +77,10 @@ function applyTranslations(T) {
         const key = el.getAttribute("data-i18n");
         if (T[key] !== undefined) el.innerHTML = T[key];
     });
+    document.querySelectorAll("[data-i18n-aria-label]").forEach(el => {
+        const key = el.getAttribute("data-i18n-aria-label");
+        if (T[key] !== undefined) el.setAttribute("aria-label", T[key]);
+    });
     document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
         const key = el.getAttribute("data-i18n-placeholder");
         if (T[key] !== undefined) el.placeholder = T[key];
@@ -412,6 +416,148 @@ if (copyBtn) {
             .catch(()  => toast(t('TOAST_COPY_FAIL')));
     });
 }
+
+
+// 系统字重工作台：UI 表示目标字重，系统设置保存的是相对调整量。
+// Android 的 font_weight_adjustment 会叠加到 Typeface 原始 weight，不能直接写入 100–900。
+const workbenchEntry = document.getElementById('path-row');
+const workbench = document.getElementById('font-workbench');
+const workbenchOverlay = document.getElementById('workbench-overlay');
+const workbenchClose = document.getElementById('workbench-close');
+const weightSlider = document.getElementById('weight-slider');
+const weightValue = document.getElementById('weight-value');
+const weightPreview = document.getElementById('weight-preview');
+const weightStatus = document.getElementById('weight-status');
+const weightReset = document.getElementById('weight-reset');
+let weightApplyTimer = null;
+let weightApplyPending = null;
+let weightApplyRunning = false;
+let weightApplySequence = 0;
+
+const DEFAULT_FONT_WEIGHT = 400;
+const FONT_WEIGHT_SETTING = 'font_weight_adjustment';
+
+// Android stores an adjustment, not an absolute font weight.
+// 400 is the neutral point: UI 400 -> setting 0; UI 500 -> +100; UI 300 -> -100.
+function weightToAdjustment(value) {
+    return Math.round(Number(value) - DEFAULT_FONT_WEIGHT);
+}
+
+function adjustmentToWeight(value) {
+    return Math.max(100, Math.min(900, Number(value) + DEFAULT_FONT_WEIGHT));
+}
+
+function updateWeightPreview(value) {
+    weightValue.textContent = String(value);
+    weightPreview.style.fontWeight = String(value);
+    weightPreview.querySelector('.preview-main').style.fontWeight = String(value);
+    weightPreview.querySelector('.preview-secondary').style.fontWeight = String(value);
+    weightPreview.querySelector('.preview-sample').style.fontWeight = String(value);
+}
+
+async function readSystemWeight() {
+    try {
+        const result = await exec(`settings get secure ${FONT_WEIGHT_SETTING} 2>&1`);
+        const output = String(result?.stdout ?? result?.output ?? result ?? '').trim();
+        const code = Number(result?.errno ?? 0);
+        if (code !== 0 || (!/^-?\d+$/.test(output) && output !== 'null')) {
+            throw new Error(output || `读取命令退出码 ${code}`);
+        }
+        const adjustment = output === 'null' ? 0 : Number.parseInt(output, 10);
+        const value = adjustmentToWeight(adjustment);
+        weightSlider.value = String(value);
+        updateWeightPreview(value);
+        weightStatus.textContent = t("WB_STATUS_CURRENT").replace("{adjustment}", adjustment).replace("{value}", value);
+    } catch (error) {
+        weightStatus.textContent = t("WB_READ_FAILED").replace("{error}", error.message || String(error));
+    }
+}
+
+async function flushWeightApplyQueue() {
+    if (weightApplyRunning) return;
+    weightApplyRunning = true;
+    try {
+        while (weightApplyPending !== null) {
+            const task = weightApplyPending;
+            weightApplyPending = null;
+            const adjustment = weightToAdjustment(task.value);
+            weightStatus.textContent = t("WB_APPLYING").replace("{value}", task.value).replace("{adjustment}", `${adjustment >= 0 ? '+' : ''}${adjustment}`);
+            try {
+                const result = await exec(
+                    `settings put secure ${FONT_WEIGHT_SETTING} ${adjustment} && ` +
+                    `settings get secure ${FONT_WEIGHT_SETTING}`
+                );
+                const output = String(result?.stdout ?? result?.output ?? '').trim();
+                const code = Number(result?.errno ?? 0);
+                if (code !== 0) throw new Error(String(result?.stderr || output || `退出码 ${code}`));
+                if (!/^-?\d+$/.test(output) || Number.parseInt(output, 10) !== adjustment) {
+                    throw new Error(`写入校验不一致，期望 ${adjustment}，实际 ${output || '空值'}`);
+                }
+                if (task.sequence === weightApplySequence && weightApplyPending === null) {
+                    weightStatus.textContent = t("WB_APPLIED").replace("{value}", task.value).replace("{adjustment}", `${adjustment >= 0 ? '+' : ''}${adjustment}`);
+                }
+            } catch (error) {
+                if (task.sequence === weightApplySequence && weightApplyPending === null) {
+                    weightStatus.textContent = t("WB_APPLY_FAILED").replace("{error}", error.message || String(error));
+                }
+            }
+        }
+    } finally {
+        weightApplyRunning = false;
+        // A new value may arrive between the final loop check and clearing the lock.
+        if (weightApplyPending !== null) flushWeightApplyQueue();
+    }
+}
+
+function scheduleWeightApply(value, immediate = false) {
+    clearTimeout(weightApplyTimer);
+    const sequence = ++weightApplySequence;
+    const enqueue = () => {
+        weightApplyPending = { value, sequence };
+        flushWeightApplyQueue();
+    };
+    if (immediate) enqueue();
+    else weightApplyTimer = setTimeout(enqueue, 180);
+}
+
+function openWorkbench() {
+    workbenchOverlay.hidden = false;
+    document.body.classList.add('workbench-modal-open');
+    workbenchEntry.setAttribute('aria-expanded', 'true');
+    readSystemWeight();
+}
+function closeWorkbench() {
+    workbenchOverlay.hidden = true;
+    document.body.classList.remove('workbench-modal-open');
+    workbenchEntry.setAttribute('aria-expanded', 'false');
+    workbenchEntry.focus();
+}
+workbenchEntry.addEventListener('click', openWorkbench);
+workbenchEntry.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openWorkbench();
+    }
+});
+workbenchClose.addEventListener('click', closeWorkbench);
+workbenchOverlay.addEventListener('click', event => {
+    if (event.target === workbenchOverlay) closeWorkbench();
+});
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !workbenchOverlay.hidden) closeWorkbench();
+});
+weightSlider.addEventListener('input', () => {
+    const value = Number(weightSlider.value);
+    updateWeightPreview(value);
+    weightStatus.textContent = t("WB_WAITING").replace("{value}", value);
+    scheduleWeightApply(value);
+});
+weightReset.addEventListener('click', () => {
+    weightSlider.value = String(DEFAULT_FONT_WEIGHT);
+    updateWeightPreview(DEFAULT_FONT_WEIGHT);
+    clearTimeout(weightApplyTimer);
+    scheduleWeightApply(DEFAULT_FONT_WEIGHT, true);
+});
 
 // 双指缩放终端
 let initial = null;

@@ -50,14 +50,19 @@
 <sub>Automatically searches for *font*.xml; supports whitelist / blacklist and reverting</sub>
 </td>
 <td align="left" valign="top">
+<a href="#workbench"><b>☰ Font Workbench</b></a><br>
+<sub>Continuous 100–900 adjustment; real-time global system font weight tuning</sub>
+</td>
+</tr>
+<tr>
+<td align="left" valign="top">
 <a href="#xposed"><b>🪝 Xposed Fallback</b></a><br>
 <sub>Covers some apps that declare font files under res/font</sub>
 </td>
+<td></td>
 </tr>
 </table>
 
-> **Do one thing, but do it completely:**
-> Full Unicode glyph coverage + arbitrary range blocking + symbol colorization + GMS built-in font blocking + blocking of specific declared fonts.
 
 <a id="quickstart"></a>
 
@@ -142,13 +147,36 @@ Per-device `font*.xml` files are no longer bundled. Only `fonts.xml` in the modu
 | Revert | Place a `font*.xml` in the root directory and list it under `reverse` in `fonts_list.yaml`; it becomes the new copy source for the system config of the same name |
 | Disable a line | Add `#` before any `- font*.xml` entry |
 
-### 6. Xposed Fallback <a id="xposed"></a>
+### 6. Font Workbench <a id="workbench"></a>
+
+Adjust the Android system font weight in real time without modifying or replacing font files.
+
+Adjusts the global font weight via the Android "Secure Settings" interface, offering continuous 100–900 adjustment with live preview.
+
+The font weight is adjusted by executing the following system command:
+```text
+settings put secure font_weight_adjustment <value>
+```
+
+The Workbench maps UI weight values to the Android system font weight adjustment offset, where "400" corresponds to the neutral adjustment value "0".
+
+The Android Framework recalculates the font weight based on this adjustment value rather than directly modifying font files or replacing font glyphs.
+
+Scope and limitations:
+
+- Supported on Android 12 and above only.
+- Requires permission to execute Secure Settings modification commands.
+- Actual results depend on the system Framework, font configuration, and each app's own font implementation.
+- Not all apps are guaranteed to respond to weight changes; some apps may need to be restarted to update.
+- Does not modify the original TTF/OTF font files, nor does it change the weight range supported by the fonts themselves.
+
+### 7. Xposed Fallback <a id="xposed"></a>
 
 Since 17.0.1, an Xposed edition of MFGA is available, covering apps that go through the conventional font declaration path. <br>
 In theory, any app whose res/font directory contains a font-family declaration file (such as inter.xml) can be handled by this module. <br>
 Since there are so many such apps, if you run into an app that isn't covered, you need to add it to the Xposed scope yourself and test the result.
 
-### 7. Multilingual Support / Help Translate
+### 0. Multilingual Support / Help Translate
 
 The module automatically reads the system language (`persist.sys.locale`), and the output of `action.sh`, `customize.sh`, `service.sh`, etc. is shown in the matching language. Currently Chinese, English, Japanese, and Russian are included.
 
